@@ -1,0 +1,696 @@
+/* CSS กำหนดหน้าตาของหน้าเว็บ ส่วนที่ขึ้นต้นด้วย -- คือค่าสี/ค่าที่นำกลับมาใช้ซ้ำ */
+:root {
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    color: #33312e;
+    background: #f8f5ef;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    --ink: #33312e;
+    --muted: #89847c;
+    --rust: #b85e49;
+    --paper: #fffdf8;
+    --line: #e7e0d6;
+}
+
+/* ตั้งค่าพื้นฐานให้ทุกส่วน ก่อนกำหนดหน้าตาเฉพาะของแต่ละพื้นที่ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 87% 45%, rgba(231, 211, 186, .23), transparent 34%),
+        #f8f5ef;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+/* โครงหลักของหน้าเว็บ: จัดส่วนหัว เนื้อหา และท้ายหน้าให้อยู่ในแนวตั้ง */
+.page-shell {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    width: min(100% - 112px, 1240px);
+    margin: 0 auto;
+}
+
+.site-header,
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-header {
+    height: 94px;
+    border-bottom: 1px solid rgba(75, 66, 54, .1);
+}
+
+.wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+    text-decoration: none;
+}
+
+.wordmark-flower {
+    color: var(--rust);
+    font-family: Georgia, serif;
+    font-size: 24px;
+}
+
+.header-note,
+.text-link {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .02em;
+}
+
+.text-link {
+    text-decoration: none;
+}
+
+.text-link span {
+    margin-left: 5px;
+    color: var(--rust);
+}
+
+/* ส่วนสร้างคำอวยพร: วางแบบฟอร์มข้างภาพตัวอย่างบนหน้าจอกว้าง */
+.composer {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, .92fr);
+    align-items: center;
+    gap: 70px;
+    padding: 64px 8.5% 72px 5.2%;
+}
+
+.composer-copy {
+    width: min(100%, 500px);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 24px;
+    color: var(--rust);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.eyebrow-line {
+    width: 25px;
+    height: 1px;
+    background: var(--rust);
+}
+
+h1 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(52px, 5.6vw, 75px);
+    font-weight: 500;
+    letter-spacing: -3.4px;
+    line-height: 1.03;
+}
+
+h1 em {
+    color: var(--rust);
+    font-weight: 500;
+}
+
+.intro {
+    max-width: 390px;
+    margin: 20px 0 31px;
+    color: #777169;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.blessing-form {
+    display: grid;
+    gap: 21px;
+}
+
+.name-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    display: grid;
+    gap: 9px;
+}
+
+.field label {
+    color: #55514b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    border: 1px solid #e6dfd5;
+    border-radius: 3px;
+    outline: none;
+    background: rgba(255, 253, 248, .75);
+    color: var(--ink);
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.field input {
+    height: 45px;
+    padding: 0 13px;
+}
+
+.field textarea {
+    min-height: 108px;
+    padding: 12px 13px;
+    resize: vertical;
+    line-height: 1.65;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #b0aaa1;
+}
+
+.field input:focus,
+.field textarea:focus {
+    border-color: #bf806f;
+    box-shadow: 0 0 0 3px rgba(184, 94, 73, .09);
+}
+
+.field-foot {
+    display: flex;
+    min-height: 16px;
+    align-items: center;
+    justify-content: space-between;
+    color: #9a948b;
+    font-size: 10px;
+}
+
+.field-error {
+    margin: 0;
+    color: #a63e35;
+    font-size: 11px;
+}
+
+.character-limit {
+    margin-left: auto;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 49px;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border: 1px solid var(--rust);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button-primary {
+    width: 100%;
+    background: var(--rust);
+    color: white;
+    cursor: pointer;
+}
+
+.button-primary:hover {
+    background: #a84f3b;
+}
+
+.button-primary span,
+.button-secondary span {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.privacy-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 16px 0 0;
+    color: #918a81;
+    font-size: 10px;
+}
+
+.privacy-note span {
+    color: var(--rust);
+    font-size: 14px;
+}
+
+/* ภาพตัวอย่างการ์ด: รูปดอกไม้และประกายสร้างจากกล่อง HTML กับ CSS */
+.preview-wrap {
+    position: relative;
+    display: grid;
+    min-height: 525px;
+    place-items: center;
+}
+
+.preview-sun {
+    position: absolute;
+    top: 7%;
+    left: 16%;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background: #efe7d9;
+}
+
+.preview-card {
+    position: relative;
+    display: flex;
+    width: min(100%, 355px);
+    min-height: 438px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 43px 34px 38px;
+    border: 1px solid rgba(146, 117, 84, .19);
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, .72), transparent 45%),
+        #fbf8f0;
+    box-shadow: 0 25px 55px rgba(83, 64, 43, .11), 0 3px 10px rgba(83, 64, 43, .05);
+    text-align: center;
+    transform: rotate(2deg);
+}
+
+.preview-card::before,
+.blessing-card::before {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(177, 144, 106, .28);
+    content: '';
+    pointer-events: none;
+}
+
+.preview-overline,
+.card-kicker {
+    color: #a2795f;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .25em;
+}
+
+.preview-bloom,
+.card-bloom {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    margin: 27px 0 19px;
+}
+
+.petal {
+    position: absolute;
+    top: 4px;
+    left: 30px;
+    width: 18px;
+    height: 34px;
+    border: 1px solid rgba(176, 112, 91, .55);
+    border-radius: 50% 50% 45% 45%;
+    background: rgba(222, 174, 151, .35);
+    transform-origin: 9px 35px;
+}
+
+.petal-one { transform: rotate(0deg); }
+.petal-two { transform: rotate(60deg); }
+.petal-three { transform: rotate(120deg); }
+.petal-four { transform: rotate(180deg); }
+.petal-five { transform: rotate(240deg); }
+.petal-six { transform: rotate(300deg); }
+
+.bloom-center {
+    position: absolute;
+    z-index: 1;
+    top: 33px;
+    left: 33px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #c17a5e;
+}
+
+.preview-message {
+    margin: 3px 0 19px;
+    color: #49413a;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    line-height: 1.4;
+}
+
+.preview-rule,
+.card-divider {
+    width: 35px;
+    height: 1px;
+    margin: 0 0 13px;
+    background: #bd8f74;
+}
+
+.preview-signoff {
+    color: #967962;
+    font-size: 10px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.preview-stamp {
+    position: absolute;
+    right: 27px;
+    bottom: 24px;
+    color: rgba(184, 94, 73, .48);
+    font-size: 19px;
+}
+
+.preview-caption {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    color: #8e877e;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.preview-caption span {
+    color: var(--rust);
+    font-family: sans-serif;
+}
+
+.floating-spark {
+    position: absolute;
+    color: #bb8b6d;
+}
+
+.spark-one {
+    top: 13%;
+    right: 10%;
+    font-size: 24px;
+}
+
+.spark-two {
+    bottom: 19%;
+    left: 6%;
+    font-size: 31px;
+}
+
+.site-footer {
+    min-height: 58px;
+    border-top: 1px solid rgba(75, 66, 54, .1);
+    color: #9a948c;
+    font-size: 9px;
+    letter-spacing: .11em;
+}
+
+.site-footer span:last-child {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 0;
+}
+
+.site-footer span:last-child span {
+    margin-left: 4px;
+    color: var(--rust);
+    font-style: normal;
+}
+
+/* ส่วนแสดงการ์ดที่สร้างจากข้อมูลในแบบฟอร์ม */
+.card-page {
+    min-height: 100vh;
+}
+
+.card-stage {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 16px 55px;
+}
+
+.card-stage > .eyebrow {
+    margin-bottom: 25px;
+}
+
+.blessing-card {
+    position: relative;
+    width: min(100%, 490px);
+    min-height: 550px;
+    padding: 17px;
+    background:
+        radial-gradient(ellipse at 90% 4%, rgba(227, 203, 174, .23), transparent 33%),
+        #fbf8f0;
+    box-shadow: 0 28px 70px rgba(83, 64, 43, .13), 0 4px 12px rgba(83, 64, 43, .06);
+}
+
+.card-inner {
+    position: relative;
+    display: flex;
+    min-height: 516px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-wrap: anywhere;
+    padding: 55px 45px;
+    border: 1px solid rgba(177, 144, 106, .38);
+    text-align: center;
+}
+
+.card-kicker {
+    font-size: 10px;
+}
+
+.card-bloom {
+    margin: 31px 0 17px;
+    transform: scale(1.05);
+}
+
+.card-dedication {
+    margin: 0 0 20px;
+    color: #a2795f;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.card-dedication span {
+    color: #7e604c;
+}
+
+.card-wish {
+    max-width: 350px;
+    margin: 0 0 25px;
+    color: #49413a;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(23px, 4vw, 30px);
+    line-height: 1.48;
+    white-space: pre-line;
+}
+
+.card-divider {
+    margin-bottom: 18px;
+}
+
+.card-signoff {
+    margin: 0;
+    color: #8f8173;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.card-signoff span {
+    color: #765949;
+}
+
+.card-corner-mark {
+    position: absolute;
+    right: 14px;
+    bottom: 13px;
+    color: rgba(184, 94, 73, .56);
+    font-size: 20px;
+}
+
+.card-note {
+    margin: 22px 0 17px;
+    color: #8e877e;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.card-note span {
+    color: var(--rust);
+    font-family: sans-serif;
+}
+
+.button-secondary {
+    min-height: 43px;
+    padding: 0 18px;
+    background: transparent;
+    color: var(--rust);
+}
+
+.button-secondary:hover {
+    background: var(--rust);
+    color: white;
+}
+
+/* ปรับระยะและขนาดเมื่อหน้าจอแคบ เพื่อให้ใช้งานบนแท็บเล็ตและมือถือได้ */
+@media (max-width: 900px) {
+    .page-shell {
+        width: min(100% - 56px, 700px);
+    }
+
+    .composer {
+        grid-template-columns: minmax(0, 1fr) minmax(270px, .8fr);
+        gap: 35px;
+        padding: 55px 0;
+    }
+
+    .preview-wrap {
+        min-height: 445px;
+    }
+
+    .preview-card {
+        width: min(100%, 305px);
+        min-height: 395px;
+    }
+
+    .preview-sun {
+        width: 260px;
+        height: 260px;
+    }
+
+    .preview-message {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 680px) {
+    .page-shell {
+        width: min(100% - 38px, 500px);
+    }
+
+    .site-header {
+        height: 72px;
+    }
+
+    .header-note {
+        font-size: 10px;
+    }
+
+    .composer {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 46px 0 50px;
+    }
+
+    .composer-copy {
+        margin: 0 auto;
+    }
+
+    h1 {
+        font-size: clamp(54px, 14vw, 68px);
+    }
+
+    .intro {
+        margin-top: 15px;
+    }
+
+    .preview-wrap {
+        min-height: 465px;
+    }
+
+    .preview-card {
+        width: min(88%, 330px);
+        min-height: 408px;
+    }
+
+    .preview-caption {
+        right: 4%;
+    }
+
+    .site-footer {
+        gap: 12px;
+        font-size: 8px;
+    }
+
+    .site-footer span:last-child {
+        font-size: 11px;
+    }
+
+    .card-stage {
+        padding: 42px 0 50px;
+    }
+
+    .blessing-card {
+        min-height: 480px;
+    }
+
+    .card-inner {
+        min-height: 446px;
+        padding: 45px 28px;
+    }
+
+    .card-wish {
+        font-size: clamp(22px, 7vw, 28px);
+    }
+}
+
+@media (max-width: 390px) {
+    .page-shell {
+        width: calc(100% - 30px);
+    }
+
+    .wordmark {
+        font-size: 17px;
+    }
+
+    .header-note {
+        max-width: 110px;
+        text-align: right;
+    }
+
+    .name-fields {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .site-footer span:first-child {
+        max-width: 120px;
+        line-height: 1.5;
+    }
+}
